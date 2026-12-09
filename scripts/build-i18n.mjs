@@ -452,7 +452,8 @@ function patchEnglish(file, paths, contactHref) {
     html = html.replace(/(<link rel="canonical"[^>]*>)/, `$1\n${alt(paths)}`);
   }
   const btn = `<a class="btn sm" href="${contactHref}">Contact</a>`;
-  if (!html.includes('class="lang-switch"') && html.includes(btn)) {
+  html = html.replace(/<span class="lang-switch">[\s\S]*?<\/span><\/span>\s*|<span class="lang-switch">(?:<b>[^<]*<\/b>|<a [^>]*>[^<]*<\/a>)*<\/span>\s*/, ""); // regenerate the switcher every run
+  if (html.includes(btn)) {
     html = html.replace(btn, `${switcher(paths, "en")}\n      ${btn}`);
   }
   fs.writeFileSync(file, html);
