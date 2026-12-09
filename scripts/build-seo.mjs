@@ -537,3 +537,6 @@ fs.writeFileSync(
 );
 
 console.log(`Built ${P.length} project pages, ${SERVICES.length} service pages, sitemap with ${urls.length} URLs.`);
+
+// French and Arabic versions
+await import("./build-i18n.mjs");

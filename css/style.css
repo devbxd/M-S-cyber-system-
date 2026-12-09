@@ -381,3 +381,17 @@ h1, h2, h3, .stat b, .next h3 { font-family: var(--serif); font-weight: 500; let
 .service h4 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .footer-in { flex-wrap: wrap; }
 .page-head p + p { margin-top: 14px; }
+
+/* language switcher */
+.lang-switch { display: inline-flex; gap: 2px; align-items: center; font-size: 13px; border: 1px solid var(--border); border-radius: 999px; padding: 2px; }
+.lang-switch a, .lang-switch b { padding: 4px 9px; border-radius: 999px; line-height: 1; }
+.lang-switch b { background: var(--navy); color: #fff; font-weight: 600; }
+.lang-switch a { color: var(--muted); }
+.lang-switch a:hover { color: var(--text); }
+
+/* Arabic (right-to-left) */
+[lang="ar"] body, [lang="ar"] h1, [lang="ar"] h2, [lang="ar"] h3, [lang="ar"] h4, [lang="ar"] .btn { font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif; letter-spacing: 0; }
+[lang="ar"] h1 { line-height: 1.25; }
+[dir="rtl"] .btn svg, [dir="rtl"] .card-more svg { transform: scaleX(-1); }
+[dir="rtl"] .card:hover .card-more svg { transform: scaleX(-1) translateX(4px); }
+[dir="rtl"] .scr-bar span { margin-left: 0; margin-right: 10px; }
