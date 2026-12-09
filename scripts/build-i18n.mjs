@@ -272,16 +272,16 @@ const switcher = (paths, current) =>
 
 const nav = (L, paths) => `<nav class="nav">
   <div class="container nav-in">
-    <a href="/${L}" class="brand">
+    <a href="/${L}/" class="brand">
       <span class="brand-logo">${LOGO}</span>
       <span>Boudy Hajj<small>M&amp;S Cyber Systems</small></span>
     </a>
     <div class="nav-links">
       <a href="/work">${T[L].nav.work}</a>
-      <a href="/${L}#services">${T[L].nav.services}</a>
-      <a href="/${L}#about">${T[L].nav.about}</a>
+      <a href="/${L}/#services">${T[L].nav.services}</a>
+      <a href="/${L}/#about">${T[L].nav.about}</a>
       ${switcher(paths, L)}
-      <a class="btn sm" href="/${L}#contact">${T[L].nav.contact}</a>
+      <a class="btn sm" href="/${L}/#contact">${T[L].nav.contact}</a>
     </div>
   </div>
 </nav>`;
@@ -290,7 +290,7 @@ const footer = (L) => `<footer class="footer">
   <div class="container footer-in">
     <span>© ${new Date().getFullYear()} M&amp;S Cyber Systems · ${L === "ar" ? "بيروت، لبنان" : "Beyrouth, Liban"}</span>
     <span>${SLUGS.map((s) => `<a href="/${L}/services/${s}">${esc(T[L].services[s].name)}</a>`).join(" · ")}</span>
-    <span><a href="${WA}" target="_blank" rel="noopener">WhatsApp</a> · <a href="/${L}#contact">${T[L].nav.contact}</a></span>
+    <span><a href="${WA}" target="_blank" rel="noopener">WhatsApp</a> · <a href="/${L}/#contact">${T[L].nav.contact}</a></span>
   </div>
 </footer>`;
 
@@ -342,7 +342,7 @@ for (const L of ["fr", "ar"]) {
   fs.mkdirSync(`${L}/services`, { recursive: true });
 
   // home
-  const homePaths = { en: "/", fr: "/fr", ar: "/ar" };
+  const homePaths = { en: "/", fr: "/fr/", ar: "/ar/" };
   const featured = P.filter((p) => p.tier === 1);
   const homeBody = `<main>
   <section class="section" style="padding-bottom:24px">
@@ -399,12 +399,12 @@ for (const L of ["fr", "ar"]) {
   </section>
 </main>`;
   const homeLd = [
-    { "@type": "ProfessionalService", "@id": ORG_ID, name: BRAND, url: `${SITE}/${L}`, areaServed: [{ "@type": "Country", name: "Lebanon" }, { "@type": "Country", name: "Kuwait" }], address: { "@type": "PostalAddress", addressLocality: "Beirut", addressCountry: "LB" }, telephone: PHONE.replace(/\s/g, ""), knowsLanguage: ["en", "ar", "fr"] },
-    { "@type": "WebPage", name: H.title, url: `${SITE}/${L}`, inLanguage: L, isPartOf: { "@id": `${SITE}/#site` }, about: { "@id": ORG_ID } },
+    { "@type": "ProfessionalService", "@id": ORG_ID, name: BRAND, url: `${SITE}/${L}/`, areaServed: [{ "@type": "Country", name: "Lebanon" }, { "@type": "Country", name: "Kuwait" }], address: { "@type": "PostalAddress", addressLocality: "Beirut", addressCountry: "LB" }, telephone: PHONE.replace(/\s/g, ""), knowsLanguage: ["en", "ar", "fr"] },
+    { "@type": "WebPage", name: H.title, url: `${SITE}/${L}/`, inLanguage: L, isPartOf: { "@id": `${SITE}/#site` }, about: { "@id": ORG_ID } },
     faqLd(H.faq),
   ];
-  fs.writeFileSync(`${L}/index.html`, doc(L, head(L, { title: H.title, desc: H.desc, path: `/${L}`, paths: homePaths, ld: homeLd }), homePaths, homeBody));
-  extraUrls.push([`/${L}`, "0.9"]);
+  fs.writeFileSync(`${L}/index.html`, doc(L, head(L, { title: H.title, desc: H.desc, path: `/${L}/`, paths: homePaths, ld: homeLd }), homePaths, homeBody));
+  extraUrls.push([`/${L}/`, "0.9"]);
 
   // services
   for (const s of SLUGS) {
@@ -438,7 +438,7 @@ for (const L of ["fr", "ar"]) {
     const ld = [
       { "@type": "Service", name: S.name, serviceType: S.name, description: S.desc, inLanguage: L, url: `${SITE}/${L}/services/${s}`, provider: { "@id": ORG_ID }, areaServed: [{ "@type": "Country", name: "Lebanon" }, { "@type": "Country", name: "Kuwait" }] },
       faqLd(S.faq),
-      { "@type": "BreadcrumbList", itemListElement: [[BRAND, `/${L}`], [t.labels.servicesCrumb, `/${L}#services`], [S.name, `/${L}/services/${s}`]].map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + p })) },
+      { "@type": "BreadcrumbList", itemListElement: [[BRAND, `/${L}/`], [t.labels.servicesCrumb, `/${L}/#services`], [S.name, `/${L}/services/${s}`]].map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + p })) },
     ];
     fs.writeFileSync(`${L}/services/${s}.html`, doc(L, head(L, { title: S.title, desc: S.desc, path: `/${L}/services/${s}`, paths, ld }), paths, body));
     extraUrls.push([`/${L}/services/${s}`, "0.8"]);
@@ -457,7 +457,7 @@ function patchEnglish(file, paths, contactHref) {
   }
   fs.writeFileSync(file, html);
 }
-patchEnglish("index.html", { en: "/", fr: "/fr", ar: "/ar" }, "#contact");
+patchEnglish("index.html", { en: "/", fr: "/fr/", ar: "/ar/" }, "#contact");
 for (const s of SLUGS) patchEnglish(`services/${s}.html`, { en: `/services/${s}`, fr: `/fr/services/${s}`, ar: `/ar/services/${s}` }, "/#contact");
 
 // ---------------------------------------------------------------- sitemap
