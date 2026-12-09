@@ -1,0 +1,32 @@
+# M&S Cyber Systems
+
+> M&S Cyber Systems is a software studio in Beirut, Lebanon, founded and run by Boudy Hajj. It builds management systems, online stores with their own dashboard, AI features and secure hosting for businesses in Lebanon and Kuwait. Every system is delivered in English and Arabic.
+
+Contact: WhatsApp +961 71 335 614 · https://mscybersystem.site/#contact
+
+## Services
+- [Management systems](https://mscybersystem.site/services/management-systems): Invoicing, operations, logistics, staff and client systems built around how your team works. Web, desktop and phone, in English and Arabic.
+- [Online stores](https://mscybersystem.site/services/online-stores): E-commerce websites that the owner runs alone: products, stock, orders, delivery and WhatsApp in one dashboard. Built for shops in Lebanon.
+- [AI integration](https://mscybersystem.site/services/ai-integration): AI assistants that know your numbers, route planning, document reading and promo videos, built into the software your team already uses.
+- [Security & hosting](https://mscybersystem.site/services/security-hosting): Private accounts, backups, monitoring and maintenance after launch, from a founder trained in cybersecurity. For businesses in Lebanon and Kuwait.
+
+## Work
+- [MEA Crew Transport](https://mscybersystem.site/work/mea): Every crew member, on time. Pick-ups between home, hotel and Beirut airport, planned by AI and followed live. Client: Middle East Airlines. Status: Prototype in evaluation.
+- [M&S Agency Invoicing](https://mscybersystem.site/work/invoicing): The system six travel agencies run their business on: quotes, invoices, tickets, hotels, visas and payments. Client: M&S Cyber Systems product · White Sky Travel and 5 more agencies. Status: Used daily by 6 agencies.
+- [Poudre Beauty](https://mscybersystem.site/work/poudre): A whole shop on one system: website, back-office, point of sale and stock. Replaces WordPress and WooCommerce. Client: Poudre — cosmetics & perfumes, Lebanon. Status: Launching.
+- [ManasikPro](https://mscybersystem.site/work/manasik): Every pilgrim, flight, room, bus and payment of a Hajj campaign, in one place. Client: Hajj & Umrah campaign organisers. Status: Live.
+- [Passport Desk](https://mscybersystem.site/work/passport-desk): Scan a passport, check the data, export straight to Excel. Client: Hotels, travel agencies and front offices. Status: Live.
+- [Le Luxe](https://mscybersystem.site/work/leluxe): Luxury resale with 69 houses, in French, English and Arabic. Client: Le Luxe. Status: Live.
+- [Figo Active](https://mscybersystem.site/work/figo-active): An activewear store where the owner changes everything without touching code. Client: Figo Active. Status: Live.
+- [House of Optics](https://mscybersystem.site/work/house-of-optics): An eyewear brand whose first catalogue was imported straight from Instagram. Client: House of Optics. Status: Live.
+- [Soin de Soie](https://mscybersystem.site/work/soin-de-soie): Skin like silk. A founder-led beauty brand selling across Lebanon. Client: Soin de Soie, Beirut. Status: Live.
+- [Whiskey & More](https://mscybersystem.site/work/whiskey-and-more): A Lebanese house of fine spirits, delivered with discretion. Client: Whiskey & More. Status: Live.
+- [Solenne](https://mscybersystem.site/work/solenne): Effortless, always. Everyday essentials, with a dashboard for products and orders. Client: Solenne. Status: Live.
+- [Biodentic](https://mscybersystem.site/work/biodentic): Dental equipment and consumables, with a catalogue and quote requests. Client: Biodentic, Fanar. Status: Live.
+- [White Sky Travel](https://mscybersystem.site/work/white-sky): Flights, hotels and visas between Kuwait City and Lebanon. Client: White Sky Travel Agency. Status: Live.
+
+## Facts
+- 13 systems, stores and websites delivered
+- 6 travel agencies use M&S Agency Invoicing every day
+- 3,300+ products managed in the Poudre Beauty system
+- Clients in Lebanon and Kuwait; invoices in KWD and USD

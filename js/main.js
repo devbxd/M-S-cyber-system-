@@ -31,9 +31,9 @@
           <h3>${esc(p.name)}</h3>
           <p>${esc(p.line)}</p>
           <ul>${p.features.slice(0, 3).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
-          <div class="row"><a class="btn sm" href="project.html?p=${p.slug}">View project ${ARROW}</a>${p.url ? `<a class="btn sm light" href="${p.url}" target="_blank" rel="noopener">Live site</a>` : ''}</div>
+          <div class="row"><a class="btn sm" href="/work/${p.slug}">View project ${ARROW}</a>${p.url ? `<a class="btn sm light" href="${p.url}" target="_blank" rel="noopener">Live site</a>` : ''}</div>
         </div>
-        <a class="feature-media" href="project.html?p=${p.slug}" aria-label="${esc(p.name)}">${media}</a>
+        <a class="feature-media" href="/work/${p.slug}" aria-label="${esc(p.name)}">${media}</a>
       </article>`;
     }).join('');
   }
@@ -48,7 +48,7 @@
         <div class="tier-head"><h2>${esc(tier.name)}</h2><span class="muted">${list.length} projects · ${esc(tier.blurb)}</span></div>
         <div class="grid t${t}">${list.map(p => {
           const cover = p.shots.find(s => s.src === p.cover) || p.shots[0];
-          return `<a class="card rv" href="project.html?p=${p.slug}" style="--c:${p.color}">
+          return `<a class="card rv" href="/work/${p.slug}" style="--c:${p.color}">
             <div class="card-media"><img src="${IMG}${cover.src}.jpg" alt="${esc(p.name)}" loading="lazy" width="1440" height="900"></div>
             <div class="card-body">
               <div class="card-top"><h3>${esc(p.name)}</h3><span class="sector">${esc(p.sector)}</span></div>
@@ -105,7 +105,7 @@
           <div><h2>What it does</h2><ul class="checks">${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>
         </section>
         <section class="gallery">${rows.join('')}</section>
-        <a class="next" href="project.html?p=${next.slug}">
+        <a class="next" href="/work/${next.slug}">
           <div><span class="eyebrow">Next project</span><h3>${esc(next.name)}</h3></div>
           <span class="btn sm light">View ${ARROW}</span>
         </a>
@@ -142,9 +142,9 @@
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
   /* ---------- active nav link ---------- */
-  const here = location.pathname.split('/').pop() || 'index.html';
+  const path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
   document.querySelectorAll('.nav-links a').forEach(a => {
     const h = a.getAttribute('href');
-    if (h === here || (here === 'project.html' && h === 'work.html')) a.classList.add('on');
+    if (h === path || (h === '/work' && path.startsWith('/work'))) a.classList.add('on');
   });
 })();

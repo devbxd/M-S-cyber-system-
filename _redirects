@@ -1,0 +1,4 @@
+# old query-string project links -> clean project pages
+/project.html  p=:slug  /work/:slug  301!
+/project.html  /work  301!
+/index.html  /  301!

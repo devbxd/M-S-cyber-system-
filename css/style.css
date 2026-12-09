@@ -368,3 +368,16 @@ h1, h2, h3, .stat b, .next h3 { font-family: var(--serif); font-weight: 500; let
 .service h4 { font-weight: 600; }
 .tag { font-size: 12.5px; }
 .scr-bar span { font-size: 11px; }
+
+/* FAQ (home + service pages) */
+.faq { display: grid; gap: 10px; max-width: 860px; }
+.faq details { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); padding: 16px 20px; }
+.faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--muted); font-weight: 400; font-size: 20px; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin: 10px 0 0; color: var(--muted); }
+.service h4 a { color: inherit; text-decoration: none; }
+.service h4 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.footer-in { flex-wrap: wrap; }
+.page-head p + p { margin-top: 14px; }
