@@ -440,7 +440,7 @@ index = replaceHead(
   index,
   head({
     title: `Custom Software, Management Systems & Online Stores in Lebanon | ${BRAND}`,
-    desc: "Boudy Hajj and M&S Cyber Systems build management systems, online stores with their own dashboard, AI features and secure hosting for businesses in Lebanon and Kuwait. English and Arabic.",
+    desc: "Boudy Hajj and M&S Cyber Systems build management systems and online stores, and make promo films and motion design, for businesses in Lebanon and Kuwait. English and Arabic.",
     path: "/",
     ld: [ORG, PERSON, { "@type": "WebSite", "@id": `${SITE}/#site`, url: SITE + "/", name: BRAND, publisher: { "@id": `${SITE}/#org` } }, faqLd(HOME_FAQ)],
   }),
@@ -480,10 +480,9 @@ index = between(
   index,
   "<!--gen:film-->",
   "<!--/gen:film-->",
-  `<section class="section" id="film" style="padding-top:0">
+  `<section class="film-top" id="film">
     <div class="container">
-      <div class="head"><div><span class="eyebrow">Video &amp; motion design</span><h2>I make films too</h2></div><p>Promo films, motion design and 3D animation, from the story to the final sound. <a class="link" href="/services/video-motion-design">See the service →</a></p></div>
-      ${filmPlayer("Watch with sound", FILM_CREDIT)}
+      ${filmPlayer("Watch with sound", FILM_CREDIT + ' <a href="/services/video-motion-design">Video &amp; motion design →</a>')}
     </div>
   </section>`,
 );

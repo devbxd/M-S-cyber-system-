@@ -396,6 +396,11 @@ h1, h2, h3, .stat b, .next h3 { font-family: var(--serif); font-weight: 500; let
 [dir="rtl"] .card:hover .card-more svg { transform: scaleX(-1) translateX(4px); }
 [dir="rtl"] .scr-bar span { margin-left: 0; margin-right: 10px; }
 
+.hero h1 .grad { display: block; }
+#film { scroll-margin-top: 90px; }
+.film-top { padding-bottom: clamp(64px, 9vw, 110px); }
+.hero:has(+ .film-top) { padding-bottom: clamp(36px, 4vw, 56px); }
+
 /* ---------- film ---------- */
 .film { margin: 0; }
 main.container > .film { margin: 8px 0 56px; }

@@ -44,8 +44,8 @@ const T = {
       title: `Logiciels de gestion et sites e-commerce au Liban | ${BRAND}`,
       desc: "M&S Cyber Systems, à Beyrouth, crée des logiciels de gestion, des boutiques en ligne avec tableau de bord, de l'AI et un hébergement sécurisé pour les entreprises au Liban et au Koweït.",
       eyebrow: "Beyrouth · Liban et Koweït",
-      h1: "Je crée les logiciels qui font tourner les entreprises.",
-      lede: "Je suis Boudy Hajj, fondateur de M&S Cyber Systems à Beyrouth. Je conçois, développe et sécurise des logiciels de gestion et des boutiques en ligne pour des entreprises au Liban et au Koweït.",
+      h1: "Je crée des logiciels. Et je réalise des films.",
+      lede: "Je suis Boudy Hajj, fondateur de M&S Cyber Systems à Beyrouth. Je crée les systèmes et les boutiques en ligne qui font tourner les entreprises, et les films et le motion design qui les font remarquer.",
       ctaWork: "Voir mes réalisations",
       ctaWa: "Écrire sur WhatsApp",
       stats: [["13", "Systèmes, boutiques et sites livrés"], ["6", "Agences de voyage utilisent mon logiciel de facturation chaque jour"], ["3 300+", "Produits gérés dans le système Poudre"], ["EN · AR", "Chaque système en anglais et en arabe"]],
@@ -156,8 +156,8 @@ const T = {
       title: `برمجة أنظمة إدارة ومتاجر إلكترونية في لبنان | ${BRAND}`,
       desc: "تصمم M&S Cyber Systems في بيروت أنظمة إدارة ومتاجر إلكترونية مع لوحة تحكم وحلول الذكاء الاصطناعي واستضافة آمنة للشركات في لبنان والكويت، باللغتين العربية والإنجليزية.",
       eyebrow: "بيروت · لبنان والكويت",
-      h1: "أبني البرامج التي تدير بها الشركات أعمالها.",
-      lede: "أنا بودي حاج، مؤسس M&S Cyber Systems في بيروت. أصمم وأبرمج وأؤمّن أنظمة الإدارة والمتاجر الإلكترونية للشركات في لبنان والكويت.",
+      h1: "أبني البرامج. وأصنع الأفلام.",
+      lede: "أنا بودي حاج، مؤسس M&S Cyber Systems في بيروت. أبني الأنظمة والمتاجر الإلكترونية التي تعمل بها الشركات، وأصنع الأفلام الإعلانية والموشن ديزاين التي تلفت الأنظار إليها.",
       ctaWork: "شاهد أعمالي",
       ctaWa: "راسلني على واتساب",
       stats: [["13", "نظاماً ومتجراً وموقعاً تم تسليمها"], ["6", "وكالات سفر تستخدم نظام الفواتير يومياً"], ["+3,300", "منتج تتم إدارته في نظام Poudre"], ["AR · EN", "كل نظام بالعربية والإنجليزية"]],
@@ -350,8 +350,8 @@ const filmPlayer = (label, credit) => `<figure class="film" data-film>
       <figcaption>${credit}</figcaption>
     </figure>`;
 const FILM_TEXT = {
-  fr: { eyebrow: "Vidéo et motion design", h2: "Je fais aussi des films", p: "Films publicitaires, motion design et animation 3D, de l'histoire au son final.", more: "Voir le service", play: "Regarder avec le son", credit: 'Film pour White Sky Travel et M&amp;S Travel Agency, 1 min 29. Musique : « Clear Skies » de <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">Scott Buckley</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adaptée.' },
-  ar: { eyebrow: "الفيديو والموشن ديزاين", h2: "أصنع الأفلام أيضاً", p: "أفلام إعلانية وموشن ديزاين ورسوم ثلاثية الأبعاد، من القصة إلى الصوت النهائي.", more: "شاهد الخدمة", play: "شاهد مع الصوت", credit: 'فيلم لصالح <bdi>White Sky Travel</bdi> و <bdi>M&amp;S Travel Agency</bdi>. الموسيقى: <bdi>“Clear Skies”</bdi>، <bdi><a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">Scott Buckley</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></bdi>، مع تعديل.' },
+  fr: { more: "Voir le service", play: "Regarder avec le son", credit: 'Film pour White Sky Travel et M&amp;S Travel Agency, 1 min 29. Musique : « Clear Skies » de <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">Scott Buckley</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adaptée.' },
+  ar: { more: "شاهد الخدمة", play: "شاهد مع الصوت", credit: 'فيلم لصالح <bdi>White Sky Travel</bdi> و <bdi>M&amp;S Travel Agency</bdi>. الموسيقى: <bdi>“Clear Skies”</bdi>، <bdi><a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">Scott Buckley</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></bdi>، مع تعديل.' },
 };
 const faqBlock = (items) => `<div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>`;
 const faqLd = (items) => ({ "@type": "FAQPage", mainEntity: items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
@@ -398,14 +398,8 @@ for (const L of ["fr", "ar"]) {
           <a class="btn light" href="${WA}" target="_blank" rel="noopener">${esc(H.ctaWa)}</a>
         </div>
       </header>
+      <div id="film" style="margin-bottom:clamp(40px,6vw,72px)">${filmPlayer(FILM_TEXT[L].play, `${FILM_TEXT[L].credit} <a href="/${L}/services/video-motion-design">${FILM_TEXT[L].more}</a>`)}</div>
       <div class="stats">${H.stats.map(([v, l]) => `<div class="stat rv"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>
-    </div>
-  </section>
-
-  <section class="section" id="film" style="padding-top:0">
-    <div class="container">
-      <div class="head"><div><span class="eyebrow">${FILM_TEXT[L].eyebrow}</span><h2>${FILM_TEXT[L].h2}</h2></div><p>${FILM_TEXT[L].p} <a class="link" href="/${L}/services/video-motion-design">${FILM_TEXT[L].more}</a></p></div>
-      ${filmPlayer(FILM_TEXT[L].play, FILM_TEXT[L].credit)}
     </div>
   </section>
 
