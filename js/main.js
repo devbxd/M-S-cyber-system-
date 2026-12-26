@@ -147,4 +147,30 @@
     const h = a.getAttribute('href');
     if (h === path || (h === '/work' && path.startsWith('/work'))) a.classList.add('on');
   });
+
+  /* ---------- film: silent loop, full film with sound on click ---------- */
+  document.querySelectorAll('[data-film]').forEach(fig => {
+    const v = $('video', fig);
+    const pause = $('.film-pause', fig);
+    let full = false, seen = false, off = !!(navigator.connection && navigator.connection.saveData);
+    v.muted = true;
+    const update = () => {
+      if (full) return;
+      pause.classList.toggle('off', off);
+      pause.setAttribute('aria-label', off ? 'Play' : 'Pause');
+      if (off || !seen) return v.pause();
+      if (!v.src) v.src = v.dataset.loop;
+      v.play().catch(() => {});
+    };
+    pause.addEventListener('click', () => { off = !off; update(); });
+    new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; update(); }, { threshold: .2 }).observe(fig);
+    $('.film-play', fig).addEventListener('click', () => {
+      full = true;
+      fig.classList.add('playing');
+      v.loop = false; v.muted = false; v.controls = true;
+      v.src = v.dataset.full;
+      v.play().catch(() => {});
+      v.focus();
+    });
+  });
 })();

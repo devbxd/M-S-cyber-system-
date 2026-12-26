@@ -9,12 +9,13 @@ const BRAND = "M&S Cyber Systems";
 const WA = "https://wa.me/96171335614";
 const PHONE = "+961 71 335 614";
 const IMG = "/assets/work/";
-const SLUGS = ["management-systems", "online-stores", "ai-integration", "security-hosting"];
+const SLUGS = ["management-systems", "online-stores", "ai-integration", "security-hosting", "video-motion-design"];
 const ICONS = {
   "management-systems": ["#2563eb", '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'],
   "online-stores": ["#e8461e", '<path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/>'],
   "ai-integration": ["#10b981", '<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 12h4"/>'],
   "security-hosting": ["#7c3aed", '<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>'],
+  "video-motion-design": ["#f59e0b", '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/>'],
 };
 
 const ctx = { window: {} };
@@ -26,6 +27,7 @@ const RELATED = {
   "online-stores": P.filter((p) => p.tier === 2 || p.slug === "poudre").map((p) => p.slug),
   "ai-integration": P.filter((p) => /\bAI\b/.test(JSON.stringify(p))).map((p) => p.slug),
   "security-hosting": P.filter((p) => p.tier === 1).map((p) => p.slug),
+  "video-motion-design": ["white-sky"],
 };
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -68,6 +70,7 @@ const T = {
       contactTitle: "Un projet en tête ?",
       contactText: "Dites-moi ce dont votre équipe a besoin. Je réponds en général le jour même.",
       lines: {
+        "white-sky": "Vols, hôtels et visas entre Koweït City et le Liban.",
         mea: "Chaque membre d'équipage à l'heure : les trajets entre domicile, hôtel et aéroport de Beyrouth, planifiés par l'AI et suivis en direct.",
         invoicing: "Le système sur lequel six agences de voyage font tourner leur activité : devis, factures, billets, hôtels, visas et paiements.",
         poudre: "Toute une boutique dans un seul système : site, back-office, caisse et stock. Remplace WordPress et WooCommerce.",
@@ -129,6 +132,19 @@ const T = {
         points: ["Hébergement et configuration du nom de domaine", "Sauvegardes quotidiennes et surveillance", "Comptes privés et permissions par rôle", "QR codes anti-fraude sur les factures", "Mises à jour et maintenance après le lancement"],
         faq: [["Assurez-vous la maintenance après le lancement ?", "Oui. L'hébergement, les sauvegardes, la surveillance et les corrections continuent après le lancement."], ["Quelle est votre formation en sécurité ?", "Boudy Hajj est diplômé en cybersécurité et en conception web, et construit chaque système avec des comptes privés, des rôles et des sauvegardes dès le premier jour."]],
       },
+      "video-motion-design": {
+        name: "Vidéo et motion design",
+        card: "Films publicitaires, motion design, animation 3D, montage et sound design.",
+        title: `Film publicitaire et motion design au Liban et au Koweït | ${BRAND}`,
+        h1: "Films publicitaires et motion design pour les entreprises au Liban et au Koweït",
+        desc: "Films publicitaires, motion design et animation 3D pour votre marque : histoire, montage, titres, sound design et versions pour votre site et vos réseaux.",
+        intro: [
+          "Un bon film dit qui vous êtes en une minute. J'écris l'histoire avec vous, puis je m'occupe du montage, du motion design, de l'animation 3D, des titres et du son, jusqu'au film prêt à publier.",
+          "Le film ci-dessous a été réalisé pour White Sky Travel et M&S Travel Agency, une entreprise familiale présente au Liban, au Koweït et à Sydney. Il mélange des images de banque vidéo choisies avec soin, un globe en 3D, des trajets animés et un vrai travail sur le son.",
+        ],
+        points: ["Histoire et storyboard, validés par vous avant la production", "Montage, couleurs et titres animés", "Motion design et animation 3D", "Sound design et musique sous licence", "Vos logos, vos couleurs et vos contacts", "Fichiers prêts pour votre site et vos réseaux sociaux"],
+        faq: [["Dois-je filmer quelque chose moi-même ?", "Non. Un film peut être construit avec des images sous licence, de la 3D et du motion design. Si vous avez vos propres photos ou vidéos, on peut aussi les utiliser."], ["Le film peut-il aller sur mon site ?", "Oui. Je peux préparer une version légère pour le haut de votre site, avec le film complet à un clic."], ["Comment commencer ?", "Dites-moi ce que les gens doivent retenir. Vous recevez d'abord l'histoire écrite, et la production commence quand vous la validez."]],
+      },
     },
   },
 
@@ -166,6 +182,7 @@ const T = {
       contactTitle: "لديك مشروع؟",
       contactText: "أخبرني بما يحتاجه فريقك. أرد عادةً في اليوم نفسه.",
       lines: {
+        "white-sky": "رحلات وفنادق وتأشيرات بين مدينة الكويت ولبنان.",
         mea: "كل فرد من الطاقم في موعده: رحلات النقل بين المنزل والفندق ومطار بيروت، يخطط لها الذكاء الاصطناعي وتُتابع مباشرة.",
         invoicing: "النظام الذي تدير عليه ست وكالات سفر أعمالها: عروض أسعار، فواتير، تذاكر، فنادق، تأشيرات ودفعات.",
         poudre: "متجر كامل في نظام واحد: الموقع، لوحة الإدارة، نقطة البيع والمخزون. بديل عن WordPress وWooCommerce.",
@@ -226,6 +243,19 @@ const T = {
         ],
         points: ["الاستضافة وإعداد النطاق", "نسخ احتياطية يومية ومراقبة", "حسابات خاصة وصلاحيات حسب الدور", "رموز QR ضد التزوير على الفواتير", "تحديثات وصيانة بعد الإطلاق"],
         faq: [["هل تقومون بالصيانة بعد الإطلاق؟", "نعم. تستمر الاستضافة والنسخ الاحتياطية والمراقبة والإصلاحات بعد الإطلاق."], ["ما هي خبرتكم في الأمان؟", "يحمل بودي حاج دبلوماً في الأمن السيبراني وتصميم المواقع، ويبني كل نظام بحسابات خاصة وصلاحيات ونسخ احتياطية منذ اليوم الأول."]],
+      },
+      "video-motion-design": {
+        name: "الفيديو والموشن ديزاين",
+        card: "أفلام إعلانية، موشن ديزاين، رسوم ثلاثية الأبعاد، مونتاج وتصميم صوتي.",
+        title: `أفلام إعلانية وموشن ديزاين في لبنان والكويت | ${BRAND}`,
+        h1: "أفلام إعلانية وموشن ديزاين للشركات في لبنان والكويت",
+        desc: "أفلام إعلانية وموشن ديزاين ورسوم ثلاثية الأبعاد لعلامتك: القصة، المونتاج، العناوين، التصميم الصوتي ونسخ لموقعك ولوسائل التواصل.",
+        intro: [
+          "الفيلم الجيد يعرّف الناس بك في دقيقة. أكتب القصة معك، ثم أتولى المونتاج والموشن ديزاين والرسوم ثلاثية الأبعاد والعناوين والصوت حتى يصبح الفيلم جاهزاً للنشر.",
+          "الفيلم أدناه أُنجز لصالح White Sky Travel و M&S Travel Agency، وهي شركة عائلية لها مكاتب في لبنان والكويت وسيدني. يجمع بين لقطات جاهزة مختارة بعناية وكرة أرضية ثلاثية الأبعاد ومسارات متحركة وتصميم صوتي.",
+        ],
+        points: ["القصة والستوري بورد بموافقتك قبل بدء الإنتاج", "المونتاج والألوان والعناوين المتحركة", "موشن ديزاين ورسوم ثلاثية الأبعاد", "تصميم صوتي وموسيقى مرخّصة", "شعاراتك وألوانك ومعلومات التواصل", "ملفات جاهزة لموقعك ولوسائل التواصل"],
+        faq: [["هل عليّ أن أصوّر شيئاً بنفسي؟", "لا. يمكن بناء الفيلم من لقطات مرخّصة ورسوم ثلاثية الأبعاد وموشن ديزاين. وإذا كانت لديك صور أو فيديوهات خاصة بك فيمكن استخدامها أيضاً."], ["هل يمكن وضع الفيلم على موقعي؟", "نعم. يمكنني تجهيز نسخة خفيفة لأعلى موقعك، مع الفيلم الكامل بنقرة واحدة."], ["كيف نبدأ؟", "أخبرني بما تريد أن يتذكره الناس. تصلك القصة مكتوبة أولاً، ويبدأ الإنتاج بعد موافقتك."]],
       },
     },
   },
@@ -311,6 +341,18 @@ ${footer(L)}
 </html>
 `;
 
+const filmPlayer = (label, credit) => `<figure class="film" data-film>
+      <div class="film-frame">
+        <video muted loop playsinline preload="none" poster="/assets/film/film-loop.jpg" data-loop="/assets/film/film-loop.mp4" data-full="/assets/film/film.mp4"></video>
+        <button type="button" class="film-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>${esc(label)}</span></button>
+        <button type="button" class="film-pause" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <figcaption>${credit}</figcaption>
+    </figure>`;
+const FILM_TEXT = {
+  fr: { eyebrow: "Vidéo et motion design", h2: "Je fais aussi des films", p: "Films publicitaires, motion design et animation 3D, de l'histoire au son final.", more: "Voir le service", play: "Regarder avec le son", credit: 'Film pour White Sky Travel et M&amp;S Travel Agency, 1 min 29. Musique : « Clear Skies » de <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">Scott Buckley</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, adaptée.' },
+  ar: { eyebrow: "الفيديو والموشن ديزاين", h2: "أصنع الأفلام أيضاً", p: "أفلام إعلانية وموشن ديزاين ورسوم ثلاثية الأبعاد، من القصة إلى الصوت النهائي.", more: "شاهد الخدمة", play: "شاهد مع الصوت", credit: 'فيلم لصالح <bdi>White Sky Travel</bdi> و <bdi>M&amp;S Travel Agency</bdi>. الموسيقى: <bdi>“Clear Skies”</bdi>، <bdi><a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">Scott Buckley</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></bdi>، مع تعديل.' },
+};
 const faqBlock = (items) => `<div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>`;
 const faqLd = (items) => ({ "@type": "FAQPage", mainEntity: items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
 
@@ -357,6 +399,13 @@ for (const L of ["fr", "ar"]) {
         </div>
       </header>
       <div class="stats">${H.stats.map(([v, l]) => `<div class="stat rv"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>
+    </div>
+  </section>
+
+  <section class="section" id="film" style="padding-top:0">
+    <div class="container">
+      <div class="head"><div><span class="eyebrow">${FILM_TEXT[L].eyebrow}</span><h2>${FILM_TEXT[L].h2}</h2></div><p>${FILM_TEXT[L].p} <a class="link" href="/${L}/services/video-motion-design">${FILM_TEXT[L].more}</a></p></div>
+      ${filmPlayer(FILM_TEXT[L].play, FILM_TEXT[L].credit)}
     </div>
   </section>
 
@@ -418,6 +467,8 @@ for (const L of ["fr", "ar"]) {
     <h1>${esc(S.h1)}</h1>
     ${S.intro.map((x) => `<p>${esc(x)}</p>`).join("\n    ")}
   </header>
+
+  ${s === "video-motion-design" ? filmPlayer(FILM_TEXT[L].play, FILM_TEXT[L].credit) : ""}
 
   <section class="proj-body" style="margin-top:8px">
     <div><h2>${esc(t.labels.included)}</h2><ul class="checks">${S.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>

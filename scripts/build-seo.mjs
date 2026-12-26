@@ -122,10 +122,38 @@ const SERVICES = [
       ["What is your security background?", "Boudy Hajj holds a diploma in cybersecurity and web design and builds every system with private accounts, roles and backups from day one."],
     ],
   },
+  {
+    slug: "video-motion-design",
+    name: "Video & motion design",
+    title: "Promo Films & Motion Design in Lebanon & Kuwait",
+    h1: "Promo films and motion design for businesses in Lebanon and Kuwait",
+    desc: "Advertising films, motion design and 3D animation for your brand: story, editing, titles, sound design and versions for your website and social media.",
+    intro: [
+      "A good film says who you are in a minute. I write the story with you, then handle the editing, motion design, 3D animation, titles and sound until the film is ready to publish.",
+      "The film below was made for White Sky Travel and M&S Travel Agency, a family business with offices in Lebanon, Kuwait and Sydney. It mixes selected stock footage with a 3D globe, animated routes and sound design.",
+    ],
+    points: [
+      "Story and storyboard, approved by you before production",
+      "Editing, colour and animated titles",
+      "Motion design and 3D animation",
+      "Sound design and properly licensed music",
+      "Your logos, colours and contact details",
+      "Files ready for your website and social media",
+    ],
+    film: true,
+    related: (p) => p.slug === "white-sky",
+    faq: [
+      ["Do I need to film anything myself?", "No. A film can be built from licensed stock footage, 3D and motion design. If you have your own photos or footage, they can be used too."],
+      ["Can the film go on my website?", "Yes. I can prepare a light version for the top of your website, with the full film one click away."],
+      ["How do we start?", "Tell me what you want people to remember. You get a written story first, and production starts once you approve it."],
+    ],
+  },
 ];
 
+const FILM_CREDIT = 'Film for White Sky Travel and M&amp;S Travel Agency, 1 min 29. Music: “Clear Skies” by <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">Scott Buckley</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, edited.';
+
 const HOME_FAQ = [
-  ["What does M&S Cyber Systems build?", "Management systems (invoicing, operations, logistics), online stores with their own dashboard, AI features and secure hosting, for businesses in Lebanon and Kuwait."],
+  ["What does M&S Cyber Systems build?", "Management systems (invoicing, operations, logistics), online stores with their own dashboard, AI features, secure hosting, promo films and motion design, for businesses in Lebanon and Kuwait."],
   ["Where is M&S Cyber Systems based?", "In Beirut, Lebanon. Clients are in Lebanon and Kuwait, and systems handle both KWD and USD."],
   ["Are the systems available in Arabic?", "Yes. Every system is delivered in English and Arabic."],
   ["Who is behind M&S Cyber Systems?", "Boudy Hajj, founder and CEO, trained in cybersecurity and web design. He designs, builds and maintains every system."],
@@ -140,7 +168,7 @@ const ORG = {
   url: SITE + "/",
   logo: `${SITE}/assets/mark.svg`,
   image: `${SITE}/assets/work/dash-msia.jpg`,
-  description: "Management systems, online stores with dashboards, AI integration and secure hosting for businesses in Lebanon and Kuwait.",
+  description: "Management systems, online stores with dashboards, AI integration, secure hosting, promo films and motion design for businesses in Lebanon and Kuwait.",
   telephone: WHATSAPP.replace(/\s/g, ""),
   founder: { "@id": `${SITE}/#owner` },
   address: { "@type": "PostalAddress", addressLocality: "Beirut", addressCountry: "LB" },
@@ -155,7 +183,7 @@ const PERSON = {
   jobTitle: "Founder & CEO",
   worksFor: { "@id": `${SITE}/#org` },
   url: SITE + "/",
-  knowsAbout: ["Management systems", "E-commerce", "Web development", "Cybersecurity", "AI integration"],
+  knowsAbout: ["Management systems", "E-commerce", "Web development", "Cybersecurity", "AI integration", "Motion design"],
 };
 
 function head({ title, desc, path, image = "/assets/work/dash-msia.jpg", type = "website", ld = [] }) {
@@ -189,6 +217,14 @@ function head({ title, desc, path, image = "/assets/work/dash-msia.jpg", type = 
 </head>`;
 }
 
+const filmPlayer = (label, credit) => `<figure class="film" data-film>
+      <div class="film-frame">
+        <video muted loop playsinline preload="none" poster="/assets/film/film-loop.jpg" data-loop="/assets/film/film-loop.mp4" data-full="/assets/film/film.mp4"></video>
+        <button type="button" class="film-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>${esc(label)}</span></button>
+        <button type="button" class="film-pause" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+      </div>
+      <figcaption>${credit}</figcaption>
+    </figure>`;
 const crumbs = (items) => ({
   "@type": "BreadcrumbList",
   itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + path })),
@@ -364,6 +400,8 @@ for (const s of SERVICES) {
     ${s.intro.map((t) => `<p>${esc(t)}</p>`).join("\n    ")}
   </header>
 
+  ${s.film ? filmPlayer("Watch with sound", FILM_CREDIT) : ""}
+
   <section class="proj-body" style="margin-top:8px">
     <div><h2>What's included</h2><ul class="checks">${s.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
     <div><h2>Questions</h2><div class="faq">${s.faq
@@ -437,6 +475,18 @@ for (const s of SERVICES) {
   const plain = s.name.replace("&", "&amp;");
   index = index.replace(`<h4>${plain}</h4>`, `<h4><a href="/services/${s.slug}">${plain}</a></h4>`);
 }
+if (!index.includes("<!--gen:film-->")) index = index.replace('  <section class="section" style="padding-top:0">', '  <!--gen:film--><!--/gen:film-->\n\n  <section class="section" style="padding-top:0">');
+index = between(
+  index,
+  "<!--gen:film-->",
+  "<!--/gen:film-->",
+  `<section class="section" id="film" style="padding-top:0">
+    <div class="container">
+      <div class="head"><div><span class="eyebrow">Video &amp; motion design</span><h2>I make films too</h2></div><p>Promo films, motion design and 3D animation, from the story to the final sound. <a class="link" href="/services/video-motion-design">See the service →</a></p></div>
+      ${filmPlayer("Watch with sound", FILM_CREDIT)}
+    </div>
+  </section>`,
+);
 const faqHtml = `<section class="section soft" id="faq">
     <div class="container">
       <div class="head"><div><span class="eyebrow">FAQ</span><h2>Questions people ask</h2></div></div>

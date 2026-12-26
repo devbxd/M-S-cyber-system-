@@ -395,3 +395,37 @@ h1, h2, h3, .stat b, .next h3 { font-family: var(--serif); font-weight: 500; let
 [dir="rtl"] .btn svg, [dir="rtl"] .card-more svg { transform: scaleX(-1); }
 [dir="rtl"] .card:hover .card-more svg { transform: scaleX(-1) translateX(4px); }
 [dir="rtl"] .scr-bar span { margin-left: 0; margin-right: 10px; }
+
+/* ---------- film ---------- */
+.film { margin: 0; }
+main.container > .film { margin: 8px 0 56px; }
+.film-frame { position: relative; border-radius: 16px; overflow: hidden; background: #0a0a0a; aspect-ratio: 16 / 9; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .45); }
+.film-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film-play {
+  position: absolute; inset: 0; width: 100%; display: flex; align-items: flex-end; gap: 12px; padding: clamp(16px, 3vw, 32px);
+  border: 0; cursor: pointer; color: #fff; text-align: start; font: 500 16px/1 var(--font);
+  background: linear-gradient(0deg, rgba(0, 0, 0, .5), transparent 40%);
+}
+.film-play span { align-self: flex-end; padding: 18px 0; }
+.film-play svg { width: 52px; height: 52px; padding: 15px; border-radius: 50%; background: #fff; color: #0a0a0a; transition: transform .2s; }
+.film-play:hover svg { transform: scale(1.08); }
+.film-play:focus-visible { outline: 3px solid var(--blue); outline-offset: -6px; }
+.film-pause { position: absolute; top: 14px; inset-inline-end: 14px; width: 40px; height: 40px; padding: 11px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .4); color: #fff; cursor: pointer; }
+.film-pause:hover { background: #fff; color: #0a0a0a; }
+.film-pause svg { display: block; width: 18px; height: 18px; }
+.film-pause .i-play, .film-pause.off .i-pause { display: none; }
+.film-pause.off .i-play { display: block; }
+.film.playing .film-play, .film.playing .film-pause { display: none; }
+.film.playing video { object-fit: contain; }
+.film figcaption { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
+.film figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* five services: three, then two */
+@media (min-width: 961px) {
+  .services { grid-template-columns: repeat(6, 1fr); }
+  .services > .service { grid-column: span 2; }
+  .services > .service:nth-child(n+4) { grid-column: span 3; }
+}
+@media (min-width: 641px) and (max-width: 960px) {
+  .services > .service:nth-child(5) { grid-column: 1 / -1; }
+}
